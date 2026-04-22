@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Read(//c/Users/saya/Desktop/**)",
+      "Bash(npx create-vite@latest basketball-app --template react)",
+      "Bash(cp -r C:/Users/saya/Desktop/basketball-app/. C:/Users/saya/Desktop/basketball/)",
+      "Bash(rm -rf C:/Users/saya/Desktop/basketball-app)",
+      "Bash(npm install *)",
+      "Bash(npm run *)"
+    ]
+  }
+}

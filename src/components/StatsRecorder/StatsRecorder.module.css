@@ -1,0 +1,823 @@
+/* StatsRecorder 全体のスタイル */
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* スマホで sticky 記録ボタンの下に隠れないよう余白を確保 */
+  padding-bottom: 88px;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a1a2e;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  gap: 8px;
+}
+
+.matchInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+.scoreBoard {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  padding: 2px 10px;
+  flex-shrink: 0;
+}
+
+.scoreNum {
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #f6e05e;
+  line-height: 1;
+  min-width: 2ch;
+  text-align: center;
+}
+
+.scoreDash {
+  color: #718096;
+  font-size: 1rem;
+}
+
+.vs {
+  color: #a0aec0;
+  font-size: 0.875rem;
+}
+
+.teamName {
+  color: #edf2f7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.finishBtn {
+  padding: 8px 14px;
+  min-height: 40px;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.finishBtn:hover {
+  background: #c53030;
+}
+
+/* ===== タイマーブロック ===== */
+.timerBlock {
+  background: #f7fafc;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* クォーターボタン列 */
+.quarterRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.quarterBtn {
+  padding: 6px 16px;
+  min-height: 36px;
+  border: 1px solid #cbd5e0;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.quarterActive {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* タイマー数字表示 */
+.timerDisplay {
+  font-size: 2.8rem;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: #2d3748;
+  letter-spacing: 3px;
+}
+
+/* タイマーボタン群 */
+.timerControls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.timerBtn {
+  padding: 10px 20px;
+  min-height: 44px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.timerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.startBtn     { background: #48bb78; color: white; }
+.stopBtn      { background: #ed8936; color: white; }
+.stopResetBtn { background: #e53e3e; color: white; }
+.resetBtn     { background: #a0aec0; color: white; }
+.nextBtn      { background: #667eea; color: white; }
+
+/* ===== オフェンス/ディフェンス タブ ===== */
+.actionTypeTabs {
+  display: flex;
+  gap: 0;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.typeTab {
+  flex: 1;
+  padding: 14px 12px;
+  min-height: 48px;
+  border: none;
+  background: #f7fafc;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  color: #718096;
+}
+
+.offenseActive {
+  background: #fff5f5;
+  color: #c53030;
+  box-shadow: inset 0 -3px 0 #fc8181;
+}
+
+.defenseActive {
+  background: #ebf8ff;
+  color: #2b6cb0;
+  box-shadow: inset 0 -3px 0 #63b3ed;
+}
+
+/* ===== メイングリッド（選手 / アクション 横並び） ===== */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* スマホでも2列を維持（縦スクロールより横に並べた方が記録しやすい） */
+@media (max-width: 400px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== セレクターブロック共通 ===== */
+.selectorBlock {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 12px;
+}
+
+.selectorTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #a0aec0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+}
+
+/* 選手グリッド */
+.playerGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 6px;
+}
+
+.playerBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  min-height: 60px;
+  border: 2px solid #e2e8f0;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.playerBtn:hover {
+  border-color: #667eea;
+  background: #ebf4ff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(102,126,234,0.2);
+}
+
+.playerSelected {
+  border-color: #667eea;
+  background: #667eea;
+  color: white;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.35);
+}
+
+.playerNumber {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+
+.playerName {
+  font-size: 0.65rem;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 68px;
+}
+
+/* ファウル数バッジ */
+.foulBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #718096;
+  margin-top: 2px;
+}
+
+.foulBadgeDanger {
+  color: #e53e3e;
+}
+
+/* 4ファウル以上の選手ボタン枠を赤くする */
+.playerFoulDanger {
+  border-color: #feb2b2;
+  background: #fff5f5;
+}
+
+/* アクションカテゴリ */
+.actionCategory {
+  margin-bottom: 10px;
+}
+
+.categoryLabel {
+  font-size: 0.68rem;
+  color: #a0aec0;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.actionGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.actionBtn {
+  padding: 9px 13px;
+  min-height: 40px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  line-height: 1.2;
+}
+
+.actionBtn:hover {
+  border-color: #667eea;
+  background: #ebf4ff;
+}
+
+.actionSelected {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* 相手選手セクション（ディフェンス時） */
+.opponentSection {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* 相手選手ボタン（青系） */
+.opponentBtn {
+  border-color: #bee3f8;
+}
+
+.opponentBtn:hover {
+  border-color: #63b3ed;
+  background: #ebf8ff;
+}
+
+.opponentSelected {
+  border-color: #3182ce !important;
+  background: #3182ce !important;
+  color: white;
+}
+
+/* ディフェンス内部タブ */
+.defTabs {
+  display: flex;
+  gap: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.defTab {
+  flex: 1;
+  padding: 10px 8px;
+  min-height: 44px;
+  border: none;
+  background: #f7fafc;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #718096;
+  transition: all 0.15s;
+}
+
+.defTabLossActive {
+  background: #fff5f5;
+  color: #c53030;
+}
+
+.defTabOtherActive {
+  background: #ebf8ff;
+  color: #2b6cb0;
+}
+
+/* 失点パネル */
+.lossPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lossRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px;
+  border-radius: 8px;
+  background: #fff5f5;
+}
+
+.lossPlayerLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #742a2a;
+  min-width: 68px;
+  flex-shrink: 0;
+}
+
+.lossButtons {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+
+.lossBtn {
+  flex: 1;
+  padding: 8px 6px;
+  min-height: 40px;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border: 1px solid #bee3f8;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.lossBtn:hover {
+  background: #3182ce;
+  color: white;
+  border-color: #3182ce;
+}
+
+.lossBtnSelected {
+  background: #e53e3e !important;
+  color: white !important;
+  border-color: #e53e3e !important;
+}
+
+/* 失点確認ボタン */
+.lossConfirmBtn {
+  margin-top: 4px;
+  padding: 14px 16px;
+  background: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.lossConfirmBtn:hover {
+  background: #c53030;
+}
+
+/* iOS での自動ズームを防ぐため font-size は 16px 以上に固定 */
+.quickOpponentInput {
+  width: 60px;
+  min-width: 60px;
+  padding: 8px 6px;
+  min-height: 40px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+.quickOpponentInput:focus {
+  border-color: #63b3ed;
+}
+
+/* 試合中の選手追加フォーム（自チーム・相手共通） */
+.addPlayerToggle {
+  margin-top: 8px;
+  padding: 8px 12px;
+  min-height: 38px;
+  background: transparent;
+  border: 1px dashed #cbd5e0;
+  border-radius: 8px;
+  color: #718096;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.addPlayerToggle:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.addPlayerForm {
+  margin-top: 8px;
+}
+
+.addPlayerRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.addPlayerNumInput {
+  width: 52px;
+  padding: 8px 6px;
+  min-height: 40px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 16px; /* iOS zoom 防止 */
+  text-align: center;
+  outline: none;
+}
+
+.addPlayerNumInput:focus {
+  border-color: #667eea;
+}
+
+.addPlayerNameInput {
+  flex: 1;
+  padding: 8px 10px;
+  min-height: 40px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 16px; /* iOS zoom 防止 */
+  outline: none;
+}
+
+.addPlayerNameInput:focus {
+  border-color: #667eea;
+}
+
+.addPlayerBtn {
+  padding: 8px 14px;
+  min-height: 40px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.addPlayerCancel {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #a0aec0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.addPlayerCancel:hover {
+  background: #fed7d7;
+  color: #c53030;
+}
+
+/* ===== 音声入力 ===== */
+.voiceContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.voiceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voiceBtn {
+  flex: 1;
+  padding: 12px 16px;
+  min-height: 48px;
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #4a5568;
+}
+
+.voiceBtn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* 録音中：赤くアニメーション */
+.voiceBtnListening {
+  background: #fff5f5;
+  border-color: #e53e3e;
+  color: #e53e3e;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.voiceFeedback {
+  font-size: 0.78rem;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.voiceFeedbackOk { color: #38a169; }
+.voiceFeedbackNg { color: #e53e3e; }
+
+.voiceHelpToggle {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 4px 0;
+  white-space: nowrap;
+  min-height: 32px;
+}
+
+.voiceHelp {
+  background: #f7fafc;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voiceExample {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.voiceExSay {
+  font-weight: 600;
+  color: #2d3748;
+  white-space: nowrap;
+}
+
+.voiceExArrow {
+  color: #a0aec0;
+  flex-shrink: 0;
+}
+
+.voiceExResult {
+  color: #718096;
+}
+
+/* ===== 記録ボタン（スマホでは画面下部に固定） ===== */
+.recordBtn {
+  position: sticky;
+  bottom: 12px;
+  z-index: 100;
+  padding: 18px 16px;
+  min-height: 56px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #e2e8f0;
+  color: #a0aec0;
+  /* 非アクティブ時は半透明にして視覚的に無効を示す */
+  box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+}
+
+.recordBtnActive {
+  background: #2d3748;
+  color: white;
+  box-shadow: 0 4px 16px rgba(45,55,72,0.35), 0 -2px 12px rgba(0,0,0,0.08);
+}
+
+.recordBtnActive:hover {
+  background: #1a202c;
+  box-shadow: 0 6px 20px rgba(45,55,72,0.4);
+}
+
+.recordBtnActive:active {
+  transform: scale(0.99);
+  box-shadow: 0 2px 8px rgba(45,55,72,0.3);
+}
+
+/* ===== 直近の記録フィード ===== */
+.recentEmpty {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 0.875rem;
+  padding: 16px;
+}
+
+.recentList {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 12px;
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f7fafc;
+  font-size: 0.82rem;
+}
+
+.recentItem:last-child {
+  border-bottom: none;
+}
+
+.recentQ    { color: #718096; font-weight: 600; width: 22px; flex-shrink: 0; }
+.recentTime { color: #4a5568; font-variant-numeric: tabular-nums; width: 46px; flex-shrink: 0; }
+.recentPlayer { color: #2d3748; font-weight: 600; width: 36px; flex-shrink: 0; }
+.recentAction { flex: 1; color: #2d3748; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.recentType {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.offenseTag { background: #fff5f5; color: #c53030; }
+.defenseTag { background: #ebf8ff; color: #2b6cb0; }
+
+.recentOpponent {
+  color: #718096;
+  font-size: 0.8em;
+}
+
+.recentDeleteBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #cbd5e0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.recentDeleteBtn:hover {
+  background: #fed7d7;
+  color: #c53030;
+}
+
+/* ===== スマホ特有の調整 ===== */
+@media (max-width: 480px) {
+  .container {
+    padding: 8px 12px 88px;
+    gap: 10px;
+  }
+
+  /* ヘッダー：チーム名を短く表示 */
+  .matchInfo {
+    font-size: 0.88rem;
+    gap: 6px;
+  }
+
+  .scoreNum {
+    font-size: 1.5rem;
+  }
+
+  .scoreBoard {
+    padding: 2px 8px;
+  }
+
+  .timerDisplay {
+    font-size: 2.2rem;
+  }
+
+  .timerControls {
+    gap: 6px;
+  }
+
+  .timerBtn {
+    padding: 10px 14px;
+    font-size: 0.82rem;
+  }
+}

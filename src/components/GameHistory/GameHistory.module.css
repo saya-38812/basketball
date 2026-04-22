@@ -1,0 +1,139 @@
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.newGameBtn {
+  padding: 10px 18px;
+  min-height: 44px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.newGameBtn:hover {
+  background: #5a67d8;
+}
+
+.empty {
+  text-align: center;
+  color: #a0aec0;
+  margin-top: 60px;
+  font-size: 0.95rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 各試合カード（ボタンとして実装） */
+.gameCard {
+  width: 100%;
+  text-align: left;
+  background: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 14px 18px;
+  min-height: 68px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+}
+
+.gameCard:hover {
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  transform: translateY(-1px);
+}
+
+.cardDate {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.cardMatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.myTeam {
+  color: #2d3748;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardVs {
+  color: #a0aec0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.opponent {
+  color: #4a5568;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardMeta {
+  font-size: 0.78rem;
+  color: #a0aec0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 16px 12px;
+  }
+
+  .gameCard {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .cardDate {
+    min-width: unset;
+    flex-shrink: 0;
+  }
+
+  .cardMeta {
+    display: none;
+  }
+}

@@ -1,0 +1,385 @@
+/* ManualPage のスタイル */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #1a1a2e;
+}
+
+.subtitle {
+  color: #718096;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+.backBtn {
+  padding: 10px 16px;
+  min-height: 44px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #4a5568;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  flex-shrink: 0;
+}
+
+.backBtn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+/* 目次 */
+.toc {
+  background: #f7fafc;
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.tocLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a0aec0;
+  margin-bottom: 8px;
+}
+
+.tocList {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tocLink {
+  color: #4a5568;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+.tocLink:hover {
+  color: #667eea;
+}
+
+/* セクション */
+.section {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #eef2f7;
+}
+
+.sectionIcon {
+  font-size: 1.2rem;
+}
+
+/* ステップ */
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.stepNumber {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  background: #667eea;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stepBody {
+  flex: 1;
+  padding-top: 4px;
+}
+
+.stepTitle {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.stepContent {
+  font-size: 0.875rem;
+  color: #4a5568;
+  line-height: 1.7;
+}
+
+/* Tip / Warn */
+.tip {
+  background: #ebf8ff;
+  border-left: 3px solid #63b3ed;
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #2b6cb0;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.tipIcon {
+  flex-shrink: 0;
+}
+
+.warn {
+  background: #fffbeb;
+  border-left: 3px solid #f6ad55;
+  border-radius: 0 6px 6px 0;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: #744210;
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.warnIcon {
+  flex-shrink: 0;
+}
+
+/* 操作フロー（矢印付き横並び） */
+.flowRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.flowStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+}
+
+.flowNum {
+  width: 32px;
+  height: 32px;
+  background: #1a1a2e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.flowLabel {
+  font-size: 0.72rem;
+  color: #4a5568;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.flowArrow {
+  color: #cbd5e0;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+/* サブセクション */
+.subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subsectionTitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #4a5568;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+/* テーブル */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table tr {
+  border-bottom: 1px solid #f7fafc;
+}
+
+.table tr:last-child {
+  border-bottom: none;
+}
+
+.table td {
+  padding: 7px 8px;
+  color: #2d3748;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.tdLabel {
+  font-weight: 600;
+  white-space: nowrap;
+  color: #4a5568;
+  width: 160px;
+}
+
+/* 文章テキスト */
+.prose {
+  font-size: 0.875rem;
+  color: #4a5568;
+  line-height: 1.8;
+}
+
+/* 音声例 */
+.voiceExList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.voiceEx {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+}
+
+.voiceExSay {
+  font-weight: 700;
+  color: #2d3748;
+  font-family: 'Courier New', monospace;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.voiceExArrow {
+  color: #a0aec0;
+  flex-shrink: 0;
+}
+
+.voiceExResult {
+  color: #4a5568;
+}
+
+/* フッター */
+.footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.backBtnBottom {
+  padding: 12px 28px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(102,126,234,0.35);
+}
+
+.backBtnBottom:hover {
+  background: #5a67d8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+}
+
+/* レスポンシブ */
+@media (max-width: 560px) {
+  .container {
+    padding: 16px 12px 40px;
+    gap: 16px;
+  }
+
+  .flowRow {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .flowArrow {
+    display: none;
+  }
+
+  .tdLabel {
+    width: 100px;
+    font-size: 0.82rem;
+  }
+
+  .table td {
+    font-size: 0.82rem;
+    padding: 6px 6px;
+  }
+
+  .section {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .backBtnBottom {
+    width: 100%;
+    text-align: center;
+  }
+}
